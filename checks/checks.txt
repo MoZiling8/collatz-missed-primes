@@ -1,0 +1,15 @@
+primitive classes through length 15 {'words': 3899, 'nonintegral': 3898, 'FC6 hits': 0}
+selector test, n,p,vp(D),vp(g),vp(Q) 2968560 5 2 1 1
+selector test, n,p,vp(D),vp(g),vp(Q) 2968560 7 2 1 1
+actual numerator columns, modulus, tags checked 35 2968560
+selector test, n,p,vp(D),vp(g),vp(Q) 421200 5 4 2 2
+actual numerator columns, modulus, tags checked 25 421200
+literal cycles, n,K,g,B,M,bitlength(Q1) 465 155 6505 5 5 451
+literal cycles, n,K,g,B,M,bitlength(Q1) 624 156 1 5 5 622
+literal cycles, n,K,g,B,M,bitlength(Q1) 32552 16276 1 25 25 32548
+partial loss control, n,v5(Q),B,M 312 2 25 5
+further trace checks, p,h,N 7 6 19608
+further trace checks, p,h,N 13 4 2380
+base-five lifts verified through modulus 5^17
+reversed selector, n,v5(Q),v5(M) 624 0 0
+PASS

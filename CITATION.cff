@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the results. For computations, also cite the verification package in references.bib."
+type: software
+title: "Verification package for Prescribed prime powers missed by first-order parity observations of rational Collatz cycles"
+authors:
+  - family-names: MoZiling8
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/MoZiling8/collatz-missed-primes"
+url: "https://github.com/MoZiling8/collatz-missed-primes/releases/tag/v1.0.0"
+keywords:
+  - Collatz map
+  - parity words
+  - rational cycles
+  - parity observations
+  - prime powers
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: MoZiling8
+  title: "Prescribed prime powers missed by first-order parity observations of rational Collatz cycles"
+  version: "1.0.0"
+  year: 2026
+  url: "https://github.com/MoZiling8/collatz-missed-primes/releases/download/v1.0.0/missed-primes.pdf"
+  notes: "Research preprint, version 1.0.0. Primarily AI-generated. No independent peer review."

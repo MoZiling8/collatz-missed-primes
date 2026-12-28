@@ -1,0 +1,536 @@
+% Self-contained paper. Run pdflatex three times with shell escape disabled.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=151mm,textheight=230mm,centering,headsep=7mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\hypersetup{pdftitle={Prescribed prime powers missed by first-order parity observations of rational Collatz cycles},pdfauthor={MoZiling8},pdfsubject={Research preprint},pdflang={en}}
+\title[Prescribed primes missed by parity observations]{Prescribed prime powers missed by first-order\\ parity observations of rational Collatz cycles}
+\author{\NoCaseChange{MoZiling8}}
+\date{December 28, 2026. Research preprint}
+\subjclass[2020]{Primary 11B83, Secondary 11T24, 05B10}
+\keywords{Rational Collatz cycles, cyclic difference sets, parity words,
+prime powers, trace functions}
+\begin{document}
+\begin{abstract}
+For a positive rational cycle of the shortcut Collatz map, take the
+sum of its entries and all sums selected by one cyclic shift of its
+parity word. Write $Q$ for the cycle denominator and $Q_1$ for the least
+common denominator of these readings. Given any finite set of primes
+$p\ge5$ and arbitrary positive thresholds $a_p$, we construct primitive
+cycles with $v_p(Q)\ge a_p$ and $v_p(Q_1)=0$ simultaneously for every
+prescribed prime, while $Q_1$ tends to infinity. A second construction
+makes the full power $5^e$ disappear for any prescribed $e$, with 5
+coprime to the period, weight and common reduction factor. The proofs
+combine adjacent interchanges of bits with projective difference sets
+and a prime-power estimate for a product of two trace indicators.
+\end{abstract}
+\maketitle
+
+\section{What a single tag can miss}
+
+For a positive rational with odd denominator, define its parity by
+its reduced numerator. The shortcut Collatz map takes $x$ to $x/2$
+at even inputs and to $(3x+1)/2$ at odd inputs. On a cycle
+$(x_i)_{i\in\Z/n\Z}$ of least period $n$, write $s_i$ for this parity.
+We consider the readings
+\[
+  R=\sum_i x_i,\qquad R_t=\sum_i x_i s_{i+t}\quad(0\le t<n).
+\]
+All sums take one lap. Let $Q$ be the common reduced denominator of
+the entries, $Q_0=\den R$ and $Q_1$ the least common denominator of
+$R$ and all $R_t$. Then $Q_0\mid Q_1\mid Q$. We say a prime $p\mid Q$
+is \emph{missed} if $p\nmid Q_1$. In that case the entire $p$-part of
+$Q$ has disappeared.
+
+Problem FC6 of \cite{FC} asks whether $Q>1$ forces $Q_1>1$.
+Its examples include a cycle of period 465 with $Q_1=Q/5>1$.
+The elementary distinction between detecting a nonintegral cycle and
+recovering every denominator factor is thus already present in the
+question. We address the extent to which the missed primes can be
+chosen in advance.
+
+\begin{theorem}\label{th:many}
+For any finite nonempty set $\mathcal P$ of primes at least 5 and
+integers $a_p\ge1$, there is a sequence of positive rational cycles
+of least periods tending to infinity such that
+\[
+ v_p(Q)\ge a_p,\qquad v_p(Q_1)=0\quad(p\in\mathcal P),\qquad
+ Q_0\longrightarrow\infty .
+\]
+The weight of the parity word can be held fixed along the sequence.
+\end{theorem}
+
+The lower thresholds are arbitrary. The theorem does not prescribe
+the exact valuation at each prime. In the construction each prescribed
+prime also divides the period and the factor canceled from the initial
+cycle fraction. The next result separates these phenomena.
+
+Given a binary word of period $n$ and weight $K$, write
+$D=2^n-3^K$. On a positive cycle $D>0$ and we call $g=D/Q$ the
+common reduction factor. We verify these assertions below.
+
+\begin{theorem}\label{th:one}
+For every $e\ge1$ there is a sequence as in Theorem~\ref{th:many}
+with
+\[
+ 5\nmid nKg,\qquad v_5(Q)=e,\qquad v_5(Q_1)=0 .
+\]
+For every prime $p\ge5$ and every $a\ge1$ there are also sequences
+with $p\nmid g$, $v_p(Q)\ge a$, $v_p(Q_1)=0$ and $Q_0\to\infty$.
+In this last assertion we impose no coprimality on $nK$.
+\end{theorem}
+
+Neither theorem produces $Q_1=1$. The parameterization of rational
+cycles belongs to the classical theory \cite{Lag}. The shift-rank
+criterion in \cite{Rank} restricts a missed prime. The earlier work
+\cite{Prior} bounds $Q_1$ on families described by at most five
+repeated blocks. Here the choice of local factors is the main issue.
+Our selectors use classical Singer difference sets \cite{Singer,MX}.
+The connection between character valuations and base-$p$ digits is
+also classical \cite[Section 3]{EHKX}. We give the particular estimate
+for two translated indicators directly.
+
+\section{Blocks and the part seen by the total}
+
+\subsection{Two weight sequences}
+Fix a primitive binary word of length $n$ with $K>0$ and $D>0$.
+Let $P_i=\sum_{0\le j<i}s_j$ for $0\le i\le n$, and set
+\[
+ F_i=\sum_{j=0}^{n-1}s_{i+j}2^j3^{\sum_{j<t<n}s_{i+t}},
+ \qquad u_i=3^{P_i}2^{-i},\qquad v_i=u_i^{-1}.
+\]
+The identity $2F_{i+1}=3^{s_i}F_i+Ds_i$ follows by changing the
+starting bit. Since $F_i\equiv s_i\bmod2$ and $(D,6)=1$, the entries
+$x_i=F_i/D$ have the required parities, form a positive cycle, and
+have common denominator $Q=D/\gcd(D,F_0)$. Primitivity gives least
+period $n$. Conversely, composing the affine branches round a cycle
+gives $Dx_i=F_i$, hence $D>0$ and the same formulas. A repeated parity
+word would give a shorter cycle by uniqueness of the affine fixed
+point.
+
+Put $U=\sum_{i<n}u_i$, $V=\sum_{i<n}v_i$ and
+$W_t=\sum_{i<n}u_i s_{i+t}$. All rational congruences use denominators
+prime to the modulus. For every divisor of $D$, powers of 2 and 3
+are units. We have
+\begin{equation}\label{eq:reduction}
+ g=\gcd(D,V),\qquad Q_0=\frac{D}{\gcd(D,VU)},\qquad
+ Q_1=\frac{Q}{\gcd(Q,U,W_0,\ldots,W_{n-1})}.
+\end{equation}
+Indeed $v_{i+1}-v_i=(1-4s_i/3)v_i$, $v_n\equiv1\bmod D$ and
+$F_0=3^{K-1}\sum s_iv_i$. This gives $4F_0\equiv3^K V\bmod D$.
+Modulo $Q$ the values $F_i/g$ are $u_i$ times the unit $F_0/g$,
+which proves the last formula. Taking just the total gives
+$Q_0=Q/\gcd(Q,U)$, equivalent to the middle expression by valuations.
+
+\subsection{One adjacent interchange}
+Take two blocks $x,y$ of length $m$, weight $k$, differing by a
+single interchange of $01$ and $10$. Put $a=2^m$, $c=3^k$, $a>c$,
+$r=c/a$. A nonconstant primitive selector $b$ of length $N$ chooses
+$x$ for zero and $y$ for one. Then $n=mN$, $K=kN$, $D=a^N-c^N$.
+The two bit positions that vary between blocks are adjacent modulo
+$m$. A period must stabilize this pair since it maps constant residue
+classes to constant ones. For $m>2$ it is a multiple of $m$ and
+primitivity follows from that of $b$. For $m=2$ an odd period would
+make all consecutive pairs complementary and the selector constant.
+
+Write $u_i^x,v_i^x$ for the within-block weights starting from 1.
+For $0\le i<m$ we have
+\begin{equation}\label{eq:block}
+ u_{jm+i}=r^j(u_i^x+b_j\delta_i),\qquad
+ v_{jm+i}=r^{-j}(v_i^x+b_j\epsilon_i).
+\end{equation}
+Only the second position of the interchange has nonzero
+$\delta_i=u_i^y-u_i^x$ and $\epsilon_i=v_i^y-v_i^x$.
+Both nonzero differences are signed products of powers of 2 and 3.
+These statements follow from the change by one in the prefix weight.
+
+\begin{lemma}\label{lem:transfer}
+Let $d\mid D$. If
+\[
+ \sum_{j<N}r^j,\qquad \sum_{j<N} b_j r^j,\qquad
+ \sum_{j<N} b_j b_{j+t} r^j\quad(0\le t<N)
+\]
+all vanish modulo $d$, then $U$ and every $W_t$ vanish modulo $d$.
+\end{lemma}
+\begin{proof}
+For fixed $i$ a shifted bit at position $jm+i+t$ is an affine
+function of $b_{j+\lfloor(i+t)/m\rfloor}$. Multiplying by the first
+weight in \eqref{eq:block} gives the three types above and the sum
+of a shifted selector against $r^j$. The latter is a unit multiple
+of the unshifted sum since $r^N\equiv1\bmod d$.
+\end{proof}
+
+\begin{lemma}\label{lem:escape}
+For every fixed selector $b$ as above, $Q_0\to\infty$ as
+$a-c\to\infty$. In particular $a-c>N^2$ suffices for $Q_0>1$.
+\end{lemma}
+\begin{proof}
+Let $C(X)=\sum_{j<N}b_jX^j$. Some $N$th root $\zeta\ne1$ has
+$C(\zeta)\ne0$, since the selector is nonconstant. Take $d$ to be
+its order and $f=\varphi(d)$. Put
+\[
+ H=a^f\Phi_d(c/a),\qquad
+ P(X)=C(X)X^{N-1}C(X^{-1}).
+\]
+The integer $H$ divides $D$ and $H\ge(a-c)^f$ by the product over
+primitive roots. Modulo $H$ we have $\Phi_d(r)=0$, so both geometric
+sums $\sum r^{\pm j}$ vanish, by polynomial divisibility. Now
+\eqref{eq:block} makes $VU$ a unit multiple of $P(r)$ modulo $H$.
+Consequently $\gcd(H,VU)$ divides the integer resultant
+$\Res(\Phi_d,P)$ by its polynomial B\'ezout identity. Every primitive
+$d$th root is conjugate to $\zeta$, so this resultant is nonzero and
+its absolute value is at most $N^{2f}$. By \eqref{eq:reduction},
+\[
+ Q_0\ \ge\ H/\gcd(H,VU)\ \ge\ ((a-c)/N^2)^f .
+\]
+The first inequality follows prime by prime, even when $H$ and
+$D/H$ have common factors.
+\end{proof}
+
+\section{A simultaneous construction}
+
+We first prescribe the primes, allowing them to divide the common
+reduction factor. The following selector separates the valuation of
+the period from that of the count of ones.
+
+\begin{lemma}\label{lem:singer}
+Let $p\ge5$ be prime, $e\ge1$ and $d\ge e+2$. Write
+$J=(p^d-1)/(p-1)$. There is a primitive selector $b$ of length
+$N_p=p^e J$ satisfying
+\begin{equation}\label{eq:selector}
+ p^{e+1}\mid\sum b_j,\qquad p^e\mid\sum b_j b_{j+t}\quad
+ \text{for every }t,\qquad p\mid\sum j b_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a generator $\theta$ of $\F_{p^d}^{\,*}$ and a nonzero
+$\F_p$-linear form $\lambda$ on the field. Set
+$z_i=\ind_{\lambda(\theta^i)\ne0}$ on $\Z/J\Z$.
+This is the complement of a Singer hyperplane. Indeed $\theta^J$
+generates the scalars, and the first $J$ powers represent the lines.
+For $t\ne0\bmod J$ the forms $\lambda(X)$ and
+$\lambda(\theta^t X)$ are independent. Proportionality with ratio
+$\beta$ would make $\lambda((\theta^t-\beta)X)$ identically zero
+although the multiplier is invertible. Thus, counting nonzero
+values on vectors and dividing by $p-1$,
+\[
+ \sum_i z_i=p^{d-1},\qquad
+ \sum_i z_i z_{i+t}=(p-1)p^{d-2}\quad(J\nmid t).
+\]
+In particular $z$ has period exactly $J$.
+
+Write $\eta(j)=\ind_{p^e\mid j}$ and set
+$b_j=z_{j+\eta(j)}$. In a fixed layer $j\bmod p^e$, the coordinate
+$j\bmod J$ takes every value. Each layer gives $p^{d-1}$ ones
+and contributes one of the two counts above to any given correlation.
+Uniformity of the layer sizes also gives the last claim of
+\eqref{eq:selector}. If $t$ is a period, each layer gives
+$J\mid t+\eta(j+t)-\eta(j)$. A layer with both indicators zero
+exists, so $J\mid t$. Then $\eta(j+t)=\eta(j)$ in every layer,
+whence $p^e\mid t$ as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:many}]
+Set $k=\lcm_{p\in\mathcal P}\big(p^{a_p-1}(p-1)\big)$ and initially take
+$m=2k$. Then $e_p=v_p(2^m-3^k)\ge a_p$, by Euler's theorem.
+Keep $k$ fixed and increase $m$ by multiples of
+$\lcm_{p\in\mathcal P}\big(p^{e_p}(p-1)\big)$. This preserves $2^m$ modulo
+$p^{e_p+1}$ and hence preserves every $e_p$. We use
+\[
+ x=1^{k-1}01\,0^{m-k-1},\qquad y=1^k0^{m-k}.
+\]
+The inverse weight sum $V_y$ in one block vanishes modulo each
+$p\in\mathcal P$. The first $k$ weights have ratio $2/3$ and
+the remaining $m-k$ have ratio 2. Both lengths are multiples of
+$p-1$, and neither ratio is 1 modulo $p$. Only the weight at
+index $k$ changes in $x$, by $2v_k^y$, so $p\nmid V_x$.
+
+For each $p$ choose $d_p\ge e_p+2$ so that the resulting $J_p$
+are pairwise coprime and avoid every prime in $\mathcal P$.
+At each step take $d_p$ prime and larger than every prime to be
+avoided, including factors of the previous $J$'s. For an avoided
+prime $l$, if $l=p$ then $J_p\equiv1\bmod l$. If $p\equiv1\bmod l$,
+then $J_p\equiv d_p\not\equiv0\bmod l$. In the remaining case
+$l\mid J_p$ would force $\ord_l(p)=d_p>l-1$.
+
+Take the selectors of Lemma~\ref{lem:singer} and set
+\[
+ N=\prod_{p\in\mathcal P}N_p,\qquad
+ b_j=\prod_{p\in\mathcal P} b^{(p)}_{j\bmod N_p}.
+\]
+The moduli are coprime. The support is a nonempty Cartesian product,
+so a translation preserving it must preserve every projection.
+Thus $b$ is primitive. Weights and correlations multiply, and counts
+of ones are uniform modulo each $p$. Hence \eqref{eq:selector} holds
+for $b$ at $p$ with $e=e_p$, and $v_p(N)=e$.
+
+Fix $p$ and $e$ as above. The elementary lifting identity
+\[
+ v_p(a^N-c^N)=v_p(a-c)+v_p(N)=2e
+\]
+follows by factoring a coprime-to-$p$ power as a geometric sum and
+expanding each successive $p$th power by the binomial theorem.
+Since $r\equiv1\bmod p^e$, Lemma~\ref{lem:transfer} shows that $U$
+and every $W_t$ vanish modulo $p^e$. For the denominator we need
+one more digit. Putting $\Delta=r^{-1}-1$, we have
+\begin{align*}
+ V&=\sum_{j<N}r^{-j}\big(V_x+b_j(V_y-V_x)\big)\\
+  &\equiv \sum_{j<N}(1+j\Delta)\big(V_x+b_j(V_y-V_x)\big)
+      \equiv N V_x\pmod{p^{e+1}} .
+\end{align*}
+Here $2e\ge e+1$, $p\mid N(N-1)/2$, and we used both moment
+conditions in \eqref{eq:selector}. It follows that $v_p(g)=e$
+and $v_p(Q)=e$. Equation~\eqref{eq:reduction} now gives
+$v_p(Q_1)=0$. The selector is fixed along the progression of $m$,
+so Lemma~\ref{lem:escape} applies. The weight is $kN$ throughout.
+\end{proof}
+
+\section{Eliminating cancellation from the construction}
+
+We next arrange $p\nmid g$. The forward character must vanish in
+all tagged sums whereas its inverse must survive in $V$. The
+following lemma treats both requirements on the same selector.
+
+\newpage
+\begin{lemma}\label{lem:trace}
+Let $p\ge5$ be prime and $r=c/a$ as above. Suppose
+$h=\ord_p(r)\ge4$ and $e=v_p(r^h-1)\ge1$. Put
+\[
+ \nu=e,\qquad d=h\nu,\qquad q=p^d,\qquad N=(q-1)/(p^\nu-1).
+\]
+There is a primitive selector of length $N$ with
+\begin{align}
+ &\sum_{i<N}b_i r^{-i}\not\equiv0\pmod p,\label{eq:inverse}\\
+ &\sum_{i<N}b_i r^i\equiv\sum_{i<N}b_i b_{i+t}r^i
+       \equiv0\pmod{p^e}\quad\text{for every }t.\label{eq:forward}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $h\mid p-1$, we have $h\mid N$ and $p\nmid N$. Let
+$J=(q-1)/(p-1)$ and $\alpha=(p-1)/h$. Choose a generator $\theta$
+of $\F_q^*$ with $\theta^{\alpha J}=r\bmod p$. Starting with any
+generator, its $(q-1)/h$ power generates the group of order $h$.
+The desired change of exponent is a unit modulo $h$ and can be
+chosen prime to $q-1$ by imposing residue 1 at the primes of $q-1$
+not dividing $h$. Set
+\[
+ b_i=\ind_{\Tr_{\F_q/\F_{p^\nu}}(\theta^i)\ne0}.
+\]
+The trace is a nonzero linear form, since the trace of 1 is $h$.
+The projective count of Lemma~\ref{lem:singer} over the field of
+size $p^\nu$ gives least period $N$ and weight $p^{\nu(h-1)}$.
+
+\smallskip
+\noindent\emph{The inverse character.}
+Use the integer polynomial
+\[
+ P(X)=\prod_{l=0}^{\nu-1}
+    \left(\sum_{j=0}^{h-1} X^{p^{l+\nu j}}\right)^{p-1}.
+\]
+In the field, $P(x)=\Tr(x)^{p^\nu-1}$, so $P(\theta^i)=b_i$.
+Each exponent occurring in $P$ is a multiple of $p^\nu-1$, by
+reducing $p^{l+\nu j}$ modulo $p^\nu-1$ and summing over $l$.
+Its base-$p$ digits are the selection counts in the brackets. They
+sum to $\nu(p-1)$ without carries, giving exponents in $(0,q-1)$.
+Only the exponent $\alpha J$ survives summation against $r^{-i}$.
+Indeed all ratios are $N$th roots, and only this exponent gives 1.
+It has constant digit $\alpha$. Its coefficient
+\[
+ \left(\frac{(p-1)!}{(\alpha!)^h}\right)^\nu
+\]
+is a unit modulo $p$, as is the factor $N$. This proves
+\eqref{eq:inverse}.
+
+\smallskip
+\noindent\emph{Lifting the indicator.}
+Lift the minimal polynomial of $\theta$ to a monic polynomial $f$
+over $\Z/p^e\Z$. The ring
+$\mathcal R=(\Z/p^e\Z)[X]/(f)$ contains the base ring faithfully,
+is free over it, and reduces to $\F_q$. An element nonzero modulo
+$p$ is a unit by a finite geometric series. Lift $\theta$ uniquely
+to $\xi$ with $\xi^{q-1}=1$ by successive corrections modulo
+$p^j$, using the unit derivative. Uniqueness gives
+$\xi^{\alpha J}=r$ in $\mathcal R$ because $r^h=1$ there. We have
+\[
+ P(\xi^i)^{p^{e-1}}=b_i\quad\text{in }\mathcal R.
+\]
+For residue zero this follows from $p^{e-1}\ge e$. For residue one
+each $p$th power increases the precision by at least one.
+
+\smallskip
+\noindent\emph{The forward characters.}
+Expand one or two lifted indicators, writing $u=1,2$ for their
+number. A translation contributes only a factor independent of $i$
+in each monomial. Each bracket has exponent $B=(p-1)p^{e-1}$.
+If its selection counts are $m_j$, the coefficient valuation is
+\[
+ v_p\left(\frac{B!}{\prod_j m_j!}\right)
+   =\frac{\sum_j s_p(m_j)-(p-1)}{p-1},
+\]
+where $s_p$ denotes the sum of base-$p$ digits. This follows by
+counting multiples of $p^j$ in a factorial. A term that survives
+modulo $p^e$ has \emph{total} coefficient valuation at most $e-1$
+across all $u\nu$ brackets. If its dependence on $i$ is $\xi^{iE}$,
+then
+\[
+ s_p(E\bmod(q-1))\le (u\nu+e-1)(p-1).
+\]
+Indeed, shifting the digits of the counts, folding their positions
+modulo $d$, and carrying around the circle can only decrease their
+total. Each carry reduces it by $p-1$, and a final row of digits
+all equal to $p-1$ represents zero.
+
+Again $p^\nu-1$ divides $E$, since each copy contributes
+$B\sum_{l<\nu}p^l$ modulo that integer. Thus $(r\xi^E)^N=1$.
+For the ratio to be 1 modulo $p$ we need $E\equiv-\alpha J\bmod(q-1)$.
+That residue has digit sum $(h-1)\nu(p-1)$, strictly exceeding
+$(2\nu+e-1)(p-1)$ because $h\ge4$ and $\nu=e$.
+Every remaining ratio differs from 1 by a unit. Its geometric sum
+is zero in $\mathcal R$, proving \eqref{eq:forward}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Use any pair of adjacent-interchange blocks with the parameters
+of Lemma~\ref{lem:trace}. We have $v_p(D)=e$ since $h\mid N$ and
+$p\nmid N$. Both geometric sums vanish modulo $p^e$, since
+$r-1$ is a unit and $r^N=1$ there. By \eqref{eq:block} and
+\eqref{eq:inverse}, $V$ is a unit modulo $p$. Thus $p\nmid g$.
+Lemma~\ref{lem:transfer} and \eqref{eq:forward} remove the entire
+$p^e$ from $Q_1$.
+
+For $p=5$ take $k=1$. For $e=1$ start with $m=4$. For $e=2$
+start with $m=2$, where $2^{4m}-3^4=175$. Both choices give order
+4 modulo 5. To attain higher valuations, suppose
+$2^{4m}\equiv3^4\bmod 5^j$ with $j\ge2$. Replace $m$ by
+$m+4t5^{j-1}$ for $0\le t<5$. Since $v_5(2^{16}-1)=1$, the
+multiplier $2^{16\cdot5^{j-1}}$ differs from 1 by a unit times $5^j$.
+Exactly one choice gains another digit. Follow that choice up to
+the desired precision, then choose a lift that gains no more.
+Throughout these lifts $m\equiv2\bmod5$ and $m\bmod4$ is fixed.
+Thus $5\nmid mN$ and $5\nmid K=N$.
+
+For the general assertion, take $k=p-1$ and $m\equiv1\bmod(p-1)$
+large enough when $p\ne7$. The order of $r$ modulo $p$ is that
+of 2, which is at least 4 since $p\ge5$ and $p\ne7$.
+For $p=7$ use $k=1$ and $m$ a positive multiple of 6, giving
+order 6. Multiplying both $k,m$ by $p^j$ preserves the order
+and increases $v_p(r^h-1)$ by $j$. In all cases, after fixing the
+valuation $e$, increase $m$ by multiples of $p^e(p-1)$.
+This preserves $r$ modulo $p^{e+1}$, so the selector stays fixed.
+Lemma~\ref{lem:escape} gives the asserted growth.
+\end{proof}
+
+\section{Checks and scope}
+
+The following finite examples use $B=Q/Q_0$ and $M=Q/Q_1$.
+The first is the published control in \cite{FC}. The other two
+use the trace construction over $\F_5$ and $\F_{25}$, respectively.
+For each entry we compute the exact total and test all $n$ tag
+positions modulo $B$.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ n&K&g&B&M&\lfloor\log_2 Q_1\rfloor+1\\
+\midrule
+465&155&6505&5&5&451\\
+624&156&1&5&5&622\\
+32552&16276&1&25&25&32548\\
+\bottomrule
+\end{array}
+\]
+For the last two rows take $\theta$ to be the residue class of $X$
+modulo $X^4-X^3-2X^2-2$ and $X^8-2X^7-2X^6-3$, respectively.
+The blocks are $(1000,0100)$ and $(10,01)$ in selector order.
+The script verifies that successive powers traverse all nonzero
+vectors, then uses absolute trace power sums and the nondegenerate
+trace pairing to test the relative trace. Reversing the selector
+in the second row removes 5 from $Q$ itself.
+
+For a simultaneous example take $k=12,m=48$, with primes 5 and 7.
+Both valuations of $2^{48}-3^{12}$ are 1. Dimension 3 works for
+each selector, giving lengths 155 and 399, hence $N=61845$ and
+$n=2968560$. The selector moments and correlations verify
+Lemma~\ref{lem:transfer} modulo 35. A separate computation of $F_0$
+gives $v_5(g)=v_7(g)=1$, so the missed part is divisible by 35.
+Here $2^{48}-3^{12}>N^2$. Independently, the script evaluates
+$F_0$ modulo $35^2$ backwards from the bits and propagates $F_i/35$
+modulo 35. The latter sequence is a unit multiple of $F_i/g$ modulo
+35. Splitting the two actual arrays into columns by position modulo
+48 and taking cyclic correlations checks all $2968560$ shifts.
+We do not need the exact missed part.
+
+The supplementary script \texttt{verify.py} also compares the formulas with
+literal rotation sums on all primitive classes through length 15
+having positive weight and $D>0$. As a control, reversing the selector
+of the length 624 word and using blocks $(10,01)$ gives a word of
+length 312 with $v_5(Q)=2$, $B=25$ and $M=5$. Here one power of 5
+is still visible. These checks are independent of the proofs. Our constructions rule out any test that relies on
+exposing at least one of a prescribed finite set of denominator
+primes, even on cycles containing them all. Whether all denominator
+primes can be missed on one nonintegral primitive cycle remains open
+in this work.
+
+\subsection*{Contributions and verification}
+MoZiling8 selected the research direction, posed the questions and
+requested verification, a prior-art search and an English manuscript.
+OpenAI Codex (GPT-6) developed the arguments and examples, wrote and ran
+the checks, reviewed related work and drafted the manuscript. The work
+is primarily AI-generated. The same AI system carried out the internal
+audit using a separate implementation. No independent human verification,
+formal verification or peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{EHKX} R. Evans, H. Hollmann, C. Krattenthaler and Q. Xiang,
+\emph{Gauss sums, Jacobi sums, and $p$-ranks of cyclic difference sets},
+\href{https://arxiv.org/abs/math/9807029}{arXiv:math/9807029} (1998).
+
+\bibitem{FC} Esythium, \emph{Collatz, fourth collection}, Goldbach project,
+\href{https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md}{problem FC6}
+and \href{https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/examples.md}{finite examples},
+GitHub revision \texttt{81383d9} (2026).
+
+\bibitem{Lag} J. C. Lagarias, \emph{The set of rational cycles for the
+$3x+1$ problem}, \href{https://doi.org/10.4064/aa-56-1-33-53}{Acta
+Arith.\ \textbf{56} (1990), 33--53}.
+
+\bibitem{Prior} MoZiling8, \emph{First-order parity observations of rational
+Collatz cycles with at most five repeated blocks},
+\href{https://hexagonmath.org/pdf/2612.10060v1}{Hexagon 2612.10060v1} (2026),
+\href{https://github.com/MoZiling8/collatz-parity-observations/releases/tag/v1.0.0}{GitHub v1.0.0}.
+
+\bibitem{MX} K. Momihara and Q. Xiang,
+\emph{Strongly regular Cayley graphs from partitions of subdifference
+sets of the Singer difference sets},
+\href{https://arxiv.org/abs/1706.05460}{arXiv:1706.05460} (2017).
+
+\bibitem{Rank} Esythium, \href{https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-hidden-rank.md}{\emph{Shift ranks for a prime missed by first-order readings}},
+Goldbach project, Collatz fourth collection, GitHub revision \texttt{81383d9} (2026).
+
+\bibitem{Singer} J. Singer, \emph{A theorem in finite projective geometry
+and some applications to number theory},
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Trans.\ Amer.\
+Math.\ Soc.\ \textbf{43} (1938), 377--385}.
+\end{thebibliography}
+\end{document}
